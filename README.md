@@ -75,5 +75,6 @@ Fields are named predictably, in case the filled PDFs are ever processed automat
 ## Notes
 
 - Selections and site details are remembered in the browser (local storage) for convenience. **Start new form** (top right) clears everything; **Clear selections** resets only the picks.
+- Script and style links in `index.html` end in `?v=…`. Change that value whenever you update files so browsers fetch the new versions instead of cached ones.
 - Downloaded files are named `<Site ID> <date created>`, e.g. `JOB-1234 2026-12-10.xlsx` (or `Photo Checklist <date>` if no site ID is entered).
 - Photo capture is intentionally not included yet.

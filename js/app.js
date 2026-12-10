@@ -149,6 +149,20 @@
   async function onGenerate(kind) {
     const btn = $(kind === "xlsx" ? "btn-xlsx" : "btn-pdf");
     const label = kind === "xlsx" ? "Excel file" : "PDF";
+    // Clear message if a generator file didn't load (e.g. not uploaded to GitHub)
+    const missing = [];
+    if (kind === "xlsx") {
+      if (!window.JSZip) missing.push("vendor/jszip.min.js");
+      if (!window.ChecklistXLSX) missing.push("js/xlsx.js");
+    } else {
+      if (!window.PDFLib) missing.push("vendor/pdf-lib.min.js");
+      if (!window.ChecklistPDF) missing.push("js/pdf.js");
+    }
+    if (missing.length) {
+      $("status").textContent = "Can't build the " + label + ": " + missing.join(" and ") +
+        " didn't load. Check the file is uploaded to GitHub, then refresh with Ctrl+F5.";
+      return;
+    }
     btn.disabled = true;
     $("status").textContent = "Building " + label + "…";
     try {
