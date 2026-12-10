@@ -81,6 +81,9 @@ button { font: inherit; border-radius: 8px; padding: 10px 16px; cursor: pointer;
 button.primary:hover { background: var(--accent-text); border-color: var(--accent-text); }
 button.primary { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-weight: 600; }
 button.primary:disabled { opacity: .6; cursor: progress; }
+button.secondary { background: transparent; color: var(--accent-text); border: 1px solid var(--accent); font-weight: 600; }
+button.secondary:hover { background: var(--accent); color: var(--accent-ink); }
+button.secondary:disabled { opacity: .6; cursor: progress; }
 button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .status { min-height: 1.2em; font-size: .85rem; color: var(--muted); margin: 8px 0 0; }
 .foot code { color: var(--accent-text); }

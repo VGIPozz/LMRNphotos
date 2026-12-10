@@ -2,361 +2,405 @@
 window.CHECKLIST_DATA = {
   "source": "Photo_Checklist_Build_Out.xlsx",
   "generic": {
-    "name": "Generic Items - Always Apply",
-    "items": [
-      "Overall Antenna Mast (Sky to Ground/Roof)",
-      "Overall Entry to Polyphaser",
-      "Overall Cable Routing",
-      "Overall Equipment Area",
-      "Legible Tape or Laser at Antenna Height",
-      "Photo Showcase of how we got Height\n(Look down or have a 2nd person take photo of you measuring)",
-      "Azimuth on phone",
-      "Antenna Brackets aligned with Antenna",
-      "Wrench on Antenna Brackets",
-      "Wrench on all Mast U-Bolts",
-      "Wrench on all V-Notch's",
-      "Torque Wrenches on Antenna Connector",
-      "Torque Wrenches on Polyphaser",
-      "Finger tight connection from RF to RG142",
-      "Wrench on all ground lugs (exterior & interior)",
-      "Cable spacing between butterfly clips",
-      "Cable spacing between durablok",
-      "6\" seperation between RF & Ground (N/A Conduit)",
-      "Weathertaped Antenna Connector",
-      "Weathertaped Antenna Ground Kit",
-      "Weathertaped Cable Entry Ground Kit",
-      "Exposed Cable at Antenna Ground Kit",
-      "Exposed Cable at Cable Entry Ground Kit",
-      "General Photo Showing Exterior Cable Entry",
-      "Exterior Cable Entry Caulked & Sealed",
-      "6\" Drip Loop Proven",
-      "General Photo Showing Interior Cable Entry",
-      "Interior Cable Entry Caulked & Sealed",
-      "Firestopped all Interior Penetrations",
-      "Antenna Info, Site Info, & Address Labels (x3)",
-      "Asset Tags (All Visible or New)",
-      "Labelling at Interior Cabinet Ground Bar",
-      "Labelling at Interior Cable Entry Ground Bar (Poly)",
-      "Labelling at Exterior V-Notch Ground Bar",
-      "Labelling at Exterior Cable Entry Ground Bar",
-      "Labelling at Cable Entries (Exterior & Interior)",
-      "Connector Part # (All Connectors)",
-      "Polyphaser Part Number",
-      "Photo of Cable Type (fine print on cable)",
-      "Antenna RF Label (Between Antenna Connector & Ground Kit)",
-      "V-Notch Ground Bar",
-      "Cable Entry Ground Bar (Exterior)",
-      "Cable Entry Ground Bar (Interior)",
-      "Cabinet/Equipment Ground Bar",
-      "Anti-Oxidant on all Grounding Lugs",
-      "Weathertaped RF Ground Kit to Ground Bar for All Kits",
-      "Safety Torque Screw on Cable entry GB",
-      "DIP switches set 1-0-0-0",
-      "ICT Green Light (Proof its ON)",
-      "Garbage Can Empty in Shelter",
-      "Before & After Photos of Any Removed Antennas/Equipment"
+    "name": "Always applies",
+    "groups": [
+      {
+        "name": "OVERALL PHOTOS",
+        "items": [
+          "OVERALL ANTENNA MAST (SKY TO GROUND/ROOF)",
+          "OVERALL ENTRY TO POLYPHASER",
+          "OVERALL CABLE ROUTING",
+          "OVERALL EQUIPMENT AREA"
+        ]
+      },
+      {
+        "name": "MEASURMENTS",
+        "items": [
+          "LEGIBLE TAPE OR LASER AT ANTENNA HEIGHT",
+          "PHOTO SHOWCASE OF HOW WE GOT HEIGHT",
+          "AZIMUTH ON PHONE",
+          "ANTENNA BRACKETS ALIGNED WITH ANTENNA",
+          "6\" SEPERATION BETWEEN RF & GROUND (N/A CONDUIT)",
+          "6\" DRIP LOOP PROVEN",
+          "CABLE SPACING BETWEEN BUTTERFLY CLIPS",
+          "CABLE SPACING BETWEEN DURABLOK"
+        ]
+      },
+      {
+        "name": "WRENCH CHECKS & HARDWARE",
+        "items": [
+          "WRENCH ON ANTENNA BRACKETS",
+          "WRENCH ON ALL MAST U-BOLTS",
+          "WRENCH ON ALL V-NOTCH'S",
+          "TORQUE WRENCHES ON ANTENNA CONNECTOR",
+          "TORQUE WRENCHES ON POLYPHASER",
+          "FINGER TIGHT CONNECTION FROM RF TO RG142",
+          "WRENCH ON ALL GROUND LUGS (EXTERIOR & INTERIOR)",
+          "SAFETY TORQUE SCREW ON CABLE ENTRY GB"
+        ]
+      },
+      {
+        "name": "CABLE ENTRIES",
+        "items": [
+          "GENERAL PHOTO SHOWING EXTERIOR CABLE ENTRY",
+          "EXTERIOR CABLE ENTRY CAULKED & SEALED",
+          "GENERAL PHOTO SHOWING INTERIOR CABLE ENTRY",
+          "INTERIOR CABLE ENTRY CAULKED & SEALED",
+          "FIRESTOPPED ALL INTERIOR PENETRATIONS"
+        ]
+      },
+      {
+        "name": "GROUNDING",
+        "items": [
+          "V-NOTCH GROUND BAR",
+          "CABLE ENTRY GROUND BAR (EXTERIOR)",
+          "CABLE ENTRY GROUND BAR (INTERIOR)",
+          "CABINET/EQUIPMENT GROUND BAR",
+          "ANTI-OXIDANT ON ALL GROUNDING LUGS",
+          "WEATHERTAPED ANTENNA CONNECTOR",
+          "WEATHERTAPED ANTENNA GROUND KIT",
+          "WEATHERTAPED CABLE ENTRY GROUND KIT",
+          "EXPOSED CABLE AT ANTENNA GROUND KIT",
+          "EXPOSED CABLE AT CABLE ENTRY GROUND KIT",
+          "WEATHERTAPED RF GROUND KIT TO GROUND BAR FOR ALL KITS"
+        ]
+      },
+      {
+        "name": "LABELLING & PART #'S",
+        "items": [
+          "ANTENNA INFO, SITE INFO, & ADDRESS LABELS (X3)",
+          "ASSET TAGS (ALL VISIBLE OR NEW)",
+          "LABELLING AT INTERIOR CABINET GROUND BAR",
+          "LABELLING AT INTERIOR CABLE ENTRY GROUND BAR (POLY)",
+          "LABELLING AT EXTERIOR V-NOTCH GROUND BAR",
+          "LABELLING AT EXTERIOR CABLE ENTRY GROUND BAR",
+          "LABELLING AT CABLE ENTRIES (EXTERIOR & INTERIOR)",
+          "CONNECTOR PART # (ALL CONNECTORS)",
+          "POLYPHASER PART NUMBER",
+          "PHOTO OF CABLE TYPE (FINE PRINT ON CABLE)",
+          "ANTENNA RF LABEL (BETWEEN ANTENNA CONNECTOR & GROUND KIT)",
+          "FUSE HOLDERS LABELLED WITH CORRECT FUSE SIZE"
+        ]
+      },
+      {
+        "name": "EQUIPMENT",
+        "items": [
+          "DIP SWITCHES SET 1-0-0-0",
+          "ICT GREEN LIGHT (PROOF ITS ON)",
+          "BATTERY CHECKED FOR SWELLING (STRAIGHT EDGE AGAINST BATTERY)"
+        ]
+      },
+      {
+        "name": "MISC",
+        "items": [
+          "GARBAGE CAN EMPTY IN SHELTER",
+          "BEFORE & AFTER PHOTOS OF ANY REMOVED ANTENNAS/EQUIPMENT"
+        ]
+      }
     ]
   },
   "categories": [
     {
       "id": "A",
-      "name": "Mount Types",
+      "name": "MOUNT TYPES",
       "options": [
         {
-          "name": "Collared Wall Mount",
+          "name": "COLLARED WALL MOUNT",
           "items": [
-            "Antenna Backing Plates",
-            "Top of pipe cut to 100mm",
-            "Bottom of pipe cut to 150mm",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Threaded Rod (Cut to 5/8\")",
-            "Splice Plate Weld",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts",
-            "Measurements of Physical Collars",
-            "Measurement showing façade depth",
-            "Measurement showing block L x W x H",
-            "Grout Confirmation as per ADD"
+            "ANTENNA BACKING PLATES",
+            "TOP OF PIPE CUT TO 100MM",
+            "BOTTOM OF PIPE CUT TO 150MM",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "THREADED ROD (CUT TO 5/8\")",
+            "SPLICE PLATE WELD",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS",
+            "MEASUREMENTS OF PHYSICAL COLLARS",
+            "MEASUREMENT SHOWING FAÇADE DEPTH",
+            "MEASUREMENT SHOWING BLOCK L X W X H",
+            "GROUT CONFIRMATION AS PER ADD"
           ]
         },
         {
-          "name": "Timber Wall Mount",
+          "name": "TIMBER WALL MOUNT",
           "items": [
-            "Top of pipe cut to 100mm",
-            "Bottom of pipe cut to 150mm",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Threaded Rod (Cut to 5/8\")",
-            "Splice Plate Weld",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts",
-            "Strong Tie Installation in wall",
-            "All Structural members in wall",
-            "Measurement showing stud spacing"
+            "TOP OF PIPE CUT TO 100MM",
+            "BOTTOM OF PIPE CUT TO 150MM",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "THREADED ROD (CUT TO 5/8\")",
+            "SPLICE PLATE WELD",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS",
+            "STRONG TIE INSTALLATION IN WALL",
+            "ALL STRUCTURAL MEMBERS IN WALL",
+            "MEASUREMENT SHOWING STUD SPACING"
           ]
         },
         {
-          "name": "Through Wall Mount",
+          "name": "THROUGH WALL MOUNT",
           "items": [
-            "Antenna Backing Plates",
-            "Top of pipe cut to 100mm",
-            "Bottom of pipe cut to 150mm",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Threaded Rod (Cut to 5/8\")",
-            "Splice Plate Weld",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts",
-            "Measurement showing block L x W x H",
-            "Grout Confirmation as per ADD"
+            "ANTENNA BACKING PLATES",
+            "TOP OF PIPE CUT TO 100MM",
+            "BOTTOM OF PIPE CUT TO 150MM",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "THREADED ROD (CUT TO 5/8\")",
+            "SPLICE PLATE WELD",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS",
+            "MEASUREMENT SHOWING BLOCK L X W X H",
+            "GROUT CONFIRMATION AS PER ADD"
           ]
         },
         {
-          "name": "Ibeam Wall Mount",
+          "name": "IBEAM WALL MOUNT",
           "items": [
-            "Antenna Backing Plates",
-            "Top of pipe cut to 100mm",
-            "Bottom of pipe cut to 150mm",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Threaded Rod (Cut to 5/8\")",
-            "Splice Plate Weld",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts",
-            "Measurement of Ibeam face and depth"
+            "ANTENNA BACKING PLATES",
+            "TOP OF PIPE CUT TO 100MM",
+            "BOTTOM OF PIPE CUT TO 150MM",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "THREADED ROD (CUT TO 5/8\")",
+            "SPLICE PLATE WELD",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS",
+            "MEASUREMENT OF IBEAM FACE AND DEPTH"
           ]
         },
         {
-          "name": "Ballast Mount",
+          "name": "BALLAST MOUNT",
           "items": [
-            "Reference photo from ADD",
-            "Reference photo from ADD 2",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Photo showing Thickness of Rubber Mats",
-            "Structural Photos beneath Ballast Mount",
-            "Wing Bracket & Splice Plate Weld",
-            "Hole at top of pipe sealed and galv sprayed",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts"
+            "REFERENCE PHOTO FROM ADD",
+            "REFERENCE PHOTO FROM ADD 2",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "PHOTO SHOWING THICKNESS OF RUBBER MATS",
+            "STRUCTURAL PHOTOS BENEATH BALLAST MOUNT",
+            "WING BRACKET & SPLICE PLATE WELD",
+            "HOLE AT TOP OF PIPE SEALED AND GALV SPRAYED",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS"
           ]
         },
         {
-          "name": "Nano Mount",
+          "name": "NANO MOUNT",
           "items": [
-            "Bottom U-Bolt to end of pipe - 100mm",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Provide field measurements in ADD",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts",
-            "Antenna Backing Plates (If Applicable)"
+            "BOTTOM U-BOLT TO END OF PIPE - 100MM",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "PROVIDE FIELD MEASUREMENTS IN ADD",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS",
+            "ANTENNA BACKING PLATES (IF APPLICABLE)"
           ]
         },
         {
-          "name": "Tower",
+          "name": "TOWER",
           "items": [
-            "Provide field measurements in ADD",
-            "Reference photo from ADD",
-            "Vertical Level Photo",
-            "Horizontal Level Photo",
-            "Turn of Nut on Mast (Before & After Turn)",
-            "Wrench on all double nuts"
+            "PROVIDE FIELD MEASUREMENTS IN ADD",
+            "REFERENCE PHOTO FROM ADD",
+            "VERTICAL LEVEL PHOTO",
+            "HORIZONTAL LEVEL PHOTO",
+            "TURN OF NUT ON MAST (BEFORE & AFTER TURN)",
+            "WRENCH ON ALL DOUBLE NUTS"
           ]
         }
       ]
     },
     {
       "id": "B",
-      "name": "Antenna Types",
+      "name": "ANTENNA TYPES",
       "options": [
         {
           "name": "SD210",
           "items": [
-            "24\" Bracket Spacing",
-            "Bottom of Antenna 76mm",
-            "Serial Number",
-            "Asset Tag"
+            "24\" BRACKET SPACING",
+            "BOTTOM OF ANTENNA 76MM",
+            "SERIAL NUMBER",
+            "ASSET TAG"
           ]
         },
         {
-          "name": "SVB-1482 (Nano)",
+          "name": "SVB-1482 (NANO)",
           "items": [
-            "Whip Cut - 34 3/4\" (Parks)",
-            "Whip Cut - 37 1/2\" (All Other Ministries)"
+            "WHIP CUT - 34 3/4\" (PARKS)",
+            "WHIP CUT - 37 1/2\" (ALL OTHER MINISTRIES)"
           ]
         },
         {
           "name": "SD212",
           "items": [
-            "36\" Bracket Spacing",
-            "Serial Number",
-            "Asset Tag"
+            "36\" BRACKET SPACING",
+            "SERIAL NUMBER",
+            "ASSET TAG"
           ]
         },
         {
-          "name": "SY203-SF6SNM (Yagi)",
+          "name": "SY203-SF6SNM (YAGI)",
           "items": [
-            "Bracket Spacing Provided in ADD",
-            "Serial Number",
-            "Asset Tag"
+            "BRACKET SPACING PROVIDED IN ADD",
+            "SERIAL NUMBER",
+            "ASSET TAG"
           ]
         }
       ]
     },
     {
       "id": "C",
-      "name": "Secondary Antenna Type",
+      "name": "SECONDARY ANTENNA TYPE",
       "options": [
         {
-          "name": "Comprod F-33048",
+          "name": "COMPROD F-33048",
           "items": [
-            "Up Close of Antenna",
-            "Antenna Asset Reprinted",
-            "Far Back shot of Antenna",
-            "Antenna Height + Prove it",
-            "Cable Routing (General)",
-            "Serial Number"
+            "UP CLOSE OF ANTENNA",
+            "ANTENNA ASSET REPRINTED",
+            "FAR BACK SHOT OF ANTENNA",
+            "ANTENNA HEIGHT + PROVE IT",
+            "CABLE ROUTING (GENERAL)",
+            "SERIAL NUMBER"
           ]
         },
         {
           "name": "CELLMAX-O-43-WI",
           "items": [
-            "Up Close of Antenna",
-            "Antenna Asset Reprinted",
-            "Far Back shot of Antenna",
-            "Antenna Height + Prove it",
-            "Cable Routing (General)",
-            "Serial Number"
+            "UP CLOSE OF ANTENNA",
+            "ANTENNA ASSET REPRINTED",
+            "FAR BACK SHOT OF ANTENNA",
+            "ANTENNA HEIGHT + PROVE IT",
+            "CABLE ROUTING (GENERAL)",
+            "SERIAL NUMBER"
           ]
         },
         {
           "name": "HG72710LP (LTE)",
           "items": [
-            "Serial Number",
-            "Asset Tag"
+            "SERIAL NUMBER",
+            "ASSET TAG"
           ]
         }
       ]
     },
     {
       "id": "D",
-      "name": "Grounding Type",
+      "name": "GROUNDING TYPE",
       "options": [
         {
-          "name": "Electrode - Plate or Rod",
+          "name": "ELECTRODE - PLATE OR ROD",
           "items": [
-            "Measurement showing depth of Rod or Plate",
-            "Distance from wall to Rod or Plate",
-            "Rod or Plate exposed before burial",
-            "Rod or Plate Location after burial",
-            "Labels on conduit/GSC above ground level"
+            "MEASUREMENT SHOWING DEPTH OF ROD OR PLATE",
+            "DISTANCE FROM WALL TO ROD OR PLATE",
+            "ROD OR PLATE EXPOSED BEFORE BURIAL",
+            "ROD OR PLATE LOCATION AFTER BURIAL",
+            "LABELS ON CONDUIT/GSC ABOVE GROUND LEVEL"
           ]
         },
         {
-          "name": "Hybrid",
+          "name": "HYBRID",
           "items": [
-            "Anti-oxidant applied to Ground Bar",
-            "Labels applied"
+            "ANTI-OXIDANT APPLIED TO GROUND BAR",
+            "LABELS APPLIED"
           ]
         }
       ]
     },
     {
       "id": "E",
-      "name": "Equipment Type",
+      "name": "EQUIPMENT TYPE",
       "options": [
         {
-          "name": "Wall Mounted Cabinet",
+          "name": "WALL MOUNTED CABINET",
           "items": [
-            "Overall Equipment Area",
-            "Cabinet Asset Reprinted",
-            "Anti-Oxidant applied to cabinet",
-            "#6 AWG from cabinet chasis to ground bar",
-            "#14 AWG from cabinet door to chasis",
-            "Door Closed (Close Up)",
-            "Door Closed (Floor to Ceiling)",
-            "Door Open & Equipment On",
-            "AC Receptacle",
-            "Fire Stamp on Backboard",
-            "Rack Units and Shelf Spacing as per SDD",
-            "How Cabinet is Attached to Plywood",
-            "How Plywood is Attached to Wall"
+            "OVERALL EQUIPMENT AREA",
+            "CABINET ASSET REPRINTED",
+            "ANTI-OXIDANT APPLIED TO CABINET",
+            "#6 AWG FROM CABINET CHASIS TO GROUND BAR",
+            "#14 AWG FROM CABINET DOOR TO CHASIS",
+            "DOOR CLOSED (CLOSE UP)",
+            "DOOR CLOSED (FLOOR TO CEILING)",
+            "DOOR OPEN & EQUIPMENT ON",
+            "AC RECEPTACLE",
+            "FIRE STAMP ON BACKBOARD",
+            "RACK UNITS AND SHELF SPACING AS PER SDD",
+            "HOW CABINET IS ATTACHED TO PLYWOOD",
+            "HOW PLYWOOD IS ATTACHED TO WALL"
           ]
         },
         {
-          "name": "Floor Mounted Cabinet",
+          "name": "FLOOR MOUNTED CABINET",
           "items": [
-            "Overall Equipment Area",
-            "Cabinet Asset Reprinted",
-            "Anti-Oxidant applied to cabinet",
-            "#6 AWG from cabinet chasis to ground bar",
-            "#14 AWG from cabinet door to chasis",
-            "Door Closed (Close Up)",
-            "Door Closed (Floor to Ceiling)",
-            "Door Open & Equipment On",
-            "AC Receptacle",
-            "Rack Units and Shelf Spacing as per SDD"
+            "OVERALL EQUIPMENT AREA",
+            "CABINET ASSET REPRINTED",
+            "ANTI-OXIDANT APPLIED TO CABINET",
+            "#6 AWG FROM CABINET CHASIS TO GROUND BAR",
+            "#14 AWG FROM CABINET DOOR TO CHASIS",
+            "DOOR CLOSED (CLOSE UP)",
+            "DOOR CLOSED (FLOOR TO CEILING)",
+            "DOOR OPEN & EQUIPMENT ON",
+            "AC RECEPTACLE",
+            "RACK UNITS AND SHELF SPACING AS PER SDD"
           ]
         },
         {
-          "name": "Wall Mounted Shelf",
+          "name": "WALL MOUNTED SHELF",
           "items": [
-            "Overall Equipment Area",
-            "Anti-Oxidant applied to shelf",
-            "#6 AWG from shelf to ground bar (Paint Removed)",
-            "Close up of shelf & equipment on",
-            "Shelf (Floor to Ceiling)",
-            "AC Receptacle"
+            "OVERALL EQUIPMENT AREA",
+            "ANTI-OXIDANT APPLIED TO SHELF",
+            "#6 AWG FROM SHELF TO GROUND BAR (PAINT REMOVED)",
+            "CLOSE UP OF SHELF & EQUIPMENT ON",
+            "SHELF (FLOOR TO CEILING)",
+            "AC RECEPTACLE",
+            "FIRE STAMP ON BACKBOARD",
+            "HOW PLYWOOD IS ATTACHED TO WALL"
           ]
         },
         {
-          "name": "7' Existing Cabinet",
+          "name": "7' EXISTING CABINET",
           "items": [
-            "Overall Equipment Area",
-            "Cabinet Asset Reprinted",
-            "Anti-Oxidant applied to cabinet",
-            "#6 AWG from cabinet chasis to ground bar",
-            "#14 AWG from cabinet door to chasis",
-            "Door Closed (Close Up)",
-            "Door Closed (Floor to Ceiling)",
-            "Door Open & Equipment On",
-            "Rack Units and Shelf Spacing as per SDD",
-            "AC Receptacle"
+            "OVERALL EQUIPMENT AREA",
+            "CABINET ASSET REPRINTED",
+            "ANTI-OXIDANT APPLIED TO CABINET",
+            "#6 AWG FROM CABINET CHASIS TO GROUND BAR",
+            "#14 AWG FROM CABINET DOOR TO CHASIS",
+            "DOOR CLOSED (CLOSE UP)",
+            "DOOR CLOSED (FLOOR TO CEILING)",
+            "DOOR OPEN & EQUIPMENT ON",
+            "RACK UNITS AND SHELF SPACING AS PER SDD",
+            "AC RECEPTACLE"
           ]
         },
         {
-          "name": "New Equipment Rack",
+          "name": "NEW EQUIPMENT RACK",
           "items": [
-            "Overall Equipment Area",
-            "#6 AWG from rack to ground bar",
-            "Close up of rack & equipment on",
-            "Rack (Floor to Ceiling)",
-            "AC Receptacle"
+            "OVERALL EQUIPMENT AREA",
+            "#6 AWG FROM RACK TO GROUND BAR",
+            "CLOSE UP OF RACK & EQUIPMENT ON",
+            "RACK (FLOOR TO CEILING)",
+            "AC RECEPTACLE"
           ]
         },
         {
-          "name": "Existing Equipment Rack",
+          "name": "EXISTING EQUIPMENT RACK",
           "items": [
-            "Overall Equipment Area",
-            "Close up of rack & equipment on",
-            "Rack (Floor to Ceiling)",
-            "AC Receptacle"
+            "OVERALL EQUIPMENT AREA",
+            "CLOSE UP OF RACK & EQUIPMENT ON",
+            "RACK (FLOOR TO CEILING)",
+            "AC RECEPTACLE"
           ]
         },
         {
-          "name": "Existing Desk/Shelf",
+          "name": "EXISTING DESK/SHELF",
           "items": [
-            "Overall Equipment Area",
-            "Close up of shelf & equipment on",
-            "Shelf (Floor to Ceiling)",
-            "AC Receptacle"
+            "OVERALL EQUIPMENT AREA",
+            "CLOSE UP OF SHELF & EQUIPMENT ON",
+            "SHELF (FLOOR TO CEILING)",
+            "AC RECEPTACLE"
           ]
         }
       ]

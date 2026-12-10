@@ -4,11 +4,20 @@ A small web app that builds a **fillable PDF photo checklist** for a site, based
 
 1. Enter the site details (optional – they can also be typed into the PDF later).
 2. Pick the site configuration: **Mount Type, Antenna Type, Secondary Antenna Type, Grounding Type, Equipment Type** (more than one can be picked in each group).
-3. Click **Generate fillable PDF**.
+3. Click **Download Excel checklist** (or **Download fillable PDF**).
 
-The PDF always includes the **General** items (column G of the spreadsheet), followed by one section for each option picked. Every item has a **Done** checkbox, an **N/A** checkbox and a **Notes** field, and the PDF ends with a general-notes box.
+Both outputs always include the general items from column G, split into the headings given there (Overall Photos, Measurements, Grounding, …), followed by one section for each option picked.
 
-It is a plain static site (HTML/CSS/JavaScript) – no server, no build step, no internet connection needed once loaded. The PDF is created in the browser with [pdf-lib](https://pdf-lib.js.org/), which is included in `vendor/`.
+**Excel checklist** – made for team use in Teams/SharePoint, where several people can work on it at once:
+- Columns: # · Item · **Crew** ☐ · **Office** ☐ · **N/A** ☐ · Notes (native Excel checkboxes – Excel for Microsoft 365, Excel for the web, Teams; older Excel shows TRUE/FALSE).
+- Crew and Office progress bars at the top; each section shows "x of y reviewed". An item counts as complete when Office or N/A is ticked.
+- Row colours: Crew only = light gold, Office = green, N/A = grey.
+- Compact layout for phones; row/column headings and sheet tabs hidden; everything outside the checklist hidden.
+- Sheet is protected (no password): only site details, checkboxes, notes and General Notes can be edited. Use **Review → Unprotect Sheet** to make changes.
+
+**Fillable PDF** – each item has Done / N/A checkboxes and a Notes field, plus a General Notes box.
+
+It is a plain static site (HTML/CSS/JavaScript) – no server, no build step, no internet connection needed once loaded. Files are created in the browser with [pdf-lib](https://pdf-lib.js.org/) and [JSZip](https://stuk.github.io/jszip/), both included in `vendor/`.
 
 ## Putting it on GitHub
 
@@ -26,7 +35,7 @@ All items come from `data/Photo_Checklist_Build_Out.xlsx`, laid out as:
 | Columns | Meaning |
 |---|---|
 | A – E | Selection groups (header in row 1, options below) |
-| G | Generic items – always included |
+| G | Generic items – always included. Rows ending in ` - GENERAL` (e.g. `GROUNDING - GENERAL`) are headings; the items below each heading form that section |
 | H – AD | One column per option; the header must match the option name in A – E |
 
 After editing the spreadsheet, regenerate the data file and commit both:
@@ -47,10 +56,12 @@ index.html               App page
 css/style.css            Styles
 js/app.js                Selection UI and checklist logic
 js/pdf.js                Fillable PDF generator
+js/xlsx.js               Excel checklist generator
 js/checklist-data.js     Checklist data (generated from the spreadsheet)
 data/                    Source spreadsheet
 scripts/build_data.py    Spreadsheet -> js/checklist-data.js
 vendor/pdf-lib.min.js    pdf-lib 1.17.1 (MIT licence)
+vendor/jszip.min.js      JSZip 3.10.1 (MIT licence)
 ```
 
 ## PDF field names
@@ -64,5 +75,5 @@ Fields are named predictably, in case the filled PDFs are ever processed automat
 ## Notes
 
 - Selections and site details are remembered in the browser (local storage) for convenience. **Start new form** (top right) clears everything; **Clear selections** resets only the picks.
-- The downloaded PDF is named `<Site ID> <date created>.pdf`, e.g. `JOB-1234 2026-11-05.pdf` (or `Photo Checklist <date>.pdf` if no site ID is entered).
+- Downloaded files are named `<Site ID> <date created>`, e.g. `JOB-1234 2026-12-10.xlsx` (or `Photo Checklist <date>` if no site ID is entered).
 - Photo capture is intentionally not included yet.

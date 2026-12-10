@@ -37,7 +37,8 @@
       <p id="count" class="count"></p>
       <div id="preview"></div>
       <div class="actions">
-        <button id="btn-pdf" class="primary" type="button">Generate fillable PDF</button>
+        <button id="btn-xlsx" class="primary" type="button">Download Excel checklist</button>
+        <button id="btn-pdf" class="secondary" type="button">Download fillable PDF</button>
         <button id="btn-reset" class="ghost" type="button">Clear selections</button>
       </div>
       <p id="status" class="status" role="status"></p>
@@ -50,7 +51,9 @@
 
   <script src="vendor/pdf-lib.min.js"></script>
   <script src="js/checklist-data.js"></script>
+  <script src="vendor/jszip.min.js"></script>
   <script src="js/pdf.js"></script>
+  <script src="js/xlsx.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -29,7 +29,8 @@
 
   /* ---------- build the checklist from selections ---------- */
   function buildSections() {
-    const sections = [{ title: "General", category: "Always applies", items: DATA.generic.items.slice() }];
+    // Always-applies items (column G), one section per heading
+    const sections = DATA.generic.groups.map((g) => ({ title: g.name, category: DATA.generic.name, items: g.items.slice(), always: true }));
     for (const cat of DATA.categories) {
       for (const opt of cat.options) {
         if (selected.has(key(cat, opt))) {
@@ -100,14 +101,14 @@
     const host = $("preview");
     host.innerHTML = "";
     sections.forEach((s, i) => {
-      const el = document.createElement(i === 0 ? "details" : "div");
+      const el = document.createElement(s.always ? "details" : "div");
       el.className = "sec";
       const h = document.createElement("h4");
       h.textContent = s.title + " ";
       const em = document.createElement("em");
       em.textContent = "– " + s.category + " (" + s.items.length + ")";
       h.appendChild(em);
-      if (i === 0) {
+      if (s.always) {
         const sum = document.createElement("summary");
         sum.appendChild(h);
         el.appendChild(sum);
@@ -122,33 +123,51 @@
   function update() { renderPreview(); save(); }
 
   /* ---------- actions ---------- */
-  async function onGenerate() {
-    const btn = $("btn-pdf");
+  function collectInfo() {
+    const info = {};
+    for (const [k, id] of Object.entries(FIELD_IDS)) info[k] = $(id).value.trim();
+    return info;
+  }
+
+  // File name: "<Site ID> <date created>.<ext>"
+  function fileBase(info) {
+    return (info.siteId.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim() || "Photo Checklist") + " " + todayLocal();
+  }
+
+  function download(bytes, mime, name) {
+    const blob = new Blob([bytes], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  async function onGenerate(kind) {
+    const btn = $(kind === "xlsx" ? "btn-xlsx" : "btn-pdf");
+    const label = kind === "xlsx" ? "Excel file" : "PDF";
     btn.disabled = true;
-    $("status").textContent = "Building PDF…";
+    $("status").textContent = "Building " + label + "…";
     try {
-      const info = {};
-      for (const [k, id] of Object.entries(FIELD_IDS)) info[k] = $(id).value.trim();
-      const bytes = await window.ChecklistPDF.build({
-        info,
-        selections: selectionSummary(),
-        sections: buildSections(),
-      });
-      const blob = new Blob([bytes], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      // File name: "<Site ID> <date created>.pdf"
-      const siteId = info.siteId.replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, " ").trim() || "Photo Checklist";
-      a.href = url;
-      a.download = siteId + " " + todayLocal() + ".pdf";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
-      $("status").textContent = "PDF downloaded: " + a.download;
+      const info = collectInfo();
+      const payload = { info, selections: selectionSummary(), sections: buildSections() };
+      let name;
+      if (kind === "xlsx") {
+        const bytes = await window.ChecklistXLSX.build(payload);
+        name = fileBase(info) + ".xlsx";
+        download(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", name);
+      } else {
+        const bytes = await window.ChecklistPDF.build(payload);
+        name = fileBase(info) + ".pdf";
+        download(bytes, "application/pdf", name);
+      }
+      $("status").textContent = label + " downloaded: " + name;
     } catch (err) {
       console.error(err);
-      $("status").textContent = "Could not build the PDF: " + err.message;
+      $("status").textContent = "Could not build the " + label + ": " + err.message;
     } finally {
       btn.disabled = false;
     }
@@ -186,7 +205,8 @@
   if (!$("f-date").value) $("f-date").value = todayLocal();
   $("btn-new").addEventListener("click", onNewForm);
   Object.values(FIELD_IDS).forEach((id) => $(id).addEventListener("input", save));
-  $("btn-pdf").addEventListener("click", onGenerate);
+  $("btn-pdf").addEventListener("click", () => onGenerate("pdf"));
+  $("btn-xlsx").addEventListener("click", () => onGenerate("xlsx"));
   $("btn-reset").addEventListener("click", onReset);
   renderCategories();
   renderPreview();

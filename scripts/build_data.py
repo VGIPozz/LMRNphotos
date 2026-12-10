@@ -4,7 +4,8 @@ Regenerate js/checklist-data.js from data/Photo_Checklist_Build_Out.xlsx.
 
 Spreadsheet layout (Sheet1):
   Columns A-E  : selection categories (header in row 1, options below)
-  Column G     : generic items that ALWAYS apply
+  Column G     : generic items that ALWAYS apply, split into groups by heading
+                 rows ending in " - GENERAL" (e.g. "GROUNDING - GENERAL")
   Columns H-AD : one column per option; header = option name, items below
 
 Usage:
@@ -28,7 +29,8 @@ GENERIC_COL = "G"
 FIRST_ITEM_COL, LAST_ITEM_COL = "H", "AD"
 
 # Fix spelling in category headings for display only
-HEADING_FIXES = {"Secondary Antena Type": "Secondary Antenna Type"}
+HEADING_FIXES = {"secondaryantenatype": "SECONDARY ANTENNA TYPE"}
+GROUP_HEADING = re.compile(r"\s*-\s*GENERAL\s*$", re.IGNORECASE)
 
 
 def clean(v):
@@ -78,7 +80,7 @@ def main():
     categories, warnings, used = [], [], set()
     for col in CATEGORY_COLS:
         heading = clean(ws[f"{col}1"].value)
-        heading = HEADING_FIXES.get(heading, heading)
+        heading = HEADING_FIXES.get(norm(heading), heading)
         options = []
         for opt in column_values(ws, col):
             h = find_items(opt)
@@ -93,9 +95,24 @@ def main():
         if h not in used:
             warnings.append(f"Item column '{h}' is not linked to any option in columns A-E")
 
+    # Column G: generic items, grouped under "<NAME> - GENERAL" heading rows
+    groups = []
+    g_idx = column_index_from_string(GENERIC_COL)
+    for row in range(1, ws.max_row + 1):
+        v = clean(ws.cell(row=row, column=g_idx).value)
+        if not v:
+            continue
+        if GROUP_HEADING.search(v):
+            groups.append({"name": GROUP_HEADING.sub("", v).strip(), "items": []})
+        else:
+            if not groups:
+                groups.append({"name": "GENERAL", "items": []})
+            groups[-1]["items"].append(v)
+    groups = [g for g in groups if g["items"]]
+
     data = {
         "source": SRC.name,
-        "generic": {"name": clean(ws[f"{GENERIC_COL}1"].value), "items": column_values(ws, GENERIC_COL)},
+        "generic": {"name": "Always applies", "groups": groups},
         "categories": categories,
     }
 
@@ -104,7 +121,8 @@ def main():
         "window.CHECKLIST_DATA = " + json.dumps(data, indent=2, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
-    print(f"Wrote {OUT.relative_to(ROOT)}: {len(data['generic']['items'])} generic items, "
+    print(f"Wrote {OUT.relative_to(ROOT)}: {sum(len(g['items']) for g in groups)} generic items in "
+          f"{len(groups)} groups ({', '.join(g['name'] for g in groups)}), "
           f"{sum(len(c['options']) for c in categories)} options")
     for w in warnings:
         print("WARNING:", w)
